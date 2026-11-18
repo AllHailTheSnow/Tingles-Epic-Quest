@@ -11,13 +11,16 @@ public class RoomController : MonoBehaviour
     [SerializeField] private GameObject eastDoor;
     [SerializeField] private GameObject westDoor;
 
+    [Header("Gameplay")]
+    [SerializeField] private GameObject gameplayRoot;
+
     private RoomType roomType;
 
     public RoomType Type => roomType;
 
     public Vector2Int GridPosition => gridPosition;
 
-    public void Initialize(Vector2Int position, DungeonLayout layout)
+    public void Initialize(Vector2Int position, DungeonLayout layout, RoomTransitionManager transitionManager)
     {
         // Set the grid position of the room
         gridPosition = position;
@@ -31,10 +34,48 @@ public class RoomController : MonoBehaviour
         bool hasEast = layout.ContainsRoom(position + Vector2Int.right);
         bool hasWest = layout.ContainsRoom(position + Vector2Int.left);
 
-        // Activate or deactivate doors based on the presence of neighboring rooms
-        northDoor.SetActive(hasNorth);
-        southDoor.SetActive(hasSouth);
-        eastDoor.SetActive(hasEast);
-        westDoor.SetActive(hasWest);
+        // Configure each doorway
+        ConfigureDoor(northDoor, hasNorth, Vector2Int.up, transitionManager);
+        ConfigureDoor(southDoor, hasSouth, Vector2Int.down, transitionManager);
+        ConfigureDoor(eastDoor, hasEast, Vector2Int.right, transitionManager);
+        ConfigureDoor(westDoor, hasWest, Vector2Int.left, transitionManager);
+    }
+
+    private void ConfigureDoor(GameObject door, bool HasNeighbour, Vector2Int direction, RoomTransitionManager transitionManager)
+    {
+        //Logs error if no door is set
+        if (door == null)
+        {
+            Debug.LogError($"Missing door reference in room {gridPosition}");
+            return;
+        }
+
+        //Only show doors with neighbouring rooms
+        door.SetActive(HasNeighbour);
+
+        if (!HasNeighbour)
+        {
+            return;
+        }
+
+        //Retrieve doorway component
+        Doorway doorway = door.GetComponent<Doorway>();
+
+        if (doorway == null)
+        {
+            Debug.LogError($"Doorway componant missing on {door.name}");
+            return;
+        }
+
+        //Tell the doorway which room it belongs to and which direction it leads
+        doorway.initialise(gridPosition, direction, transitionManager);
+    }
+
+    public void SetRoomActive(bool active)
+    {
+        if (gameplayRoot != null)
+        {
+            gameplayRoot.SetActive(active);
+        }
     }
 }

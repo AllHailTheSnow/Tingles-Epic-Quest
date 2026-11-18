@@ -8,11 +8,30 @@ public class RoomSpawner : MonoBehaviour
     [SerializeField] private GameObject startingRoomPrefab;
     [SerializeField] private GameObject treasureRoomPrefab;
     [SerializeField] private GameObject bossRoomPrefab;
-
     [SerializeField] private Transform roomParent;
+    [SerializeField] private DungeonRoomManager roomManager;
+
+    [Header("Transition Settings")]
+    [SerializeField] private RoomTransitionManager transitionManager;
 
     public void Spawn(DungeonLayout layout, Vector2 roomSpacing)
     {
+        //null check for room manager
+        if (roomManager == null)
+        {
+            Debug.Log("RoomSpawner: Room Manager missing!");
+            return;
+        }
+
+        roomManager.ClearRooms();
+
+        //null check for transition manager
+        if (transitionManager == null)
+        {
+            Debug.LogError("RoomSpawner: No Transition Manager assigned!");
+            return;
+        }
+
         // null checks for roomPrefab
         if (layout == null)
         {
@@ -32,6 +51,8 @@ public class RoomSpawner : MonoBehaviour
         {
             Destroy(child.gameObject);
         }
+
+        transitionManager.SetRoomSpacing(roomSpacing);
 
         // Loop through the rooms in the layout and instantiate them
         foreach (Vector2Int position in layout.Rooms)
@@ -63,8 +84,14 @@ public class RoomSpawner : MonoBehaviour
             }
 
             // Initialize the room controller with the position and layout
-            controller.Initialize(position, layout);
+            controller.Initialize(position, layout, transitionManager);
+
+            //Register the room and set it as inactive
+            roomManager.RegisterRoom(controller);
+            controller.SetRoomActive(false);
         }
+
+        roomManager.EnterRoom(Vector2Int.zero);
     }
 
     // Returns the appropriate prefab based on the room type
