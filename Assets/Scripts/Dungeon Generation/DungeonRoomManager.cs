@@ -33,6 +33,7 @@ public class DungeonRoomManager : MonoBehaviour
 
         CurrentRoom = nextRoom;
         CurrentRoom.SetRoomActive(true);
+        CurrentRoom.EnterRoom();
 
         Debug.Log($"Entered Room: {roomPosition}");
     }

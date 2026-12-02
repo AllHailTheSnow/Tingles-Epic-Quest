@@ -4,6 +4,7 @@ public class RoomController : MonoBehaviour
 {
     [Header("Room Settings")]
     [SerializeField] private Vector2Int gridPosition;
+    public RoomState State { get; private set; } = RoomState.Unvisited;
 
     [Header("Door References")]
     [SerializeField] private GameObject northDoor;
@@ -77,5 +78,23 @@ public class RoomController : MonoBehaviour
         {
             gameplayRoot.SetActive(active);
         }
+    }
+
+    public void EnterRoom()
+    {
+        if (State == RoomState.Cleared)
+        {
+            return;
+        }
+
+        State = RoomState.Active;
+
+        Debug.Log($"Player entered room at {gridPosition}. Room state set to Active.");
+    }
+
+    public void ClearRoom()
+    {
+        State = RoomState.Cleared;
+        Debug.Log($"Room at {gridPosition} cleared. Room state set to Cleared.");
     }
 }
