@@ -46,16 +46,40 @@ public class RoomEncounter : MonoBehaviour
         {
             int index = Random.Range(0, availablePoints.Count);
             Transform spawnPoint = availablePoints[index];
+            availablePoints.RemoveAt(index);
+            SpawnEnemy(spawnPoint, player);
+        }
+
+        if (livingenemies.Count == 0)
+        {
+            room.ClearRoom();
+        }
+        else
+        {
+            room.SetDoorsLocked(true);
         }
     }
 
     private void SpawnEnemy(Transform spawnPoint, Transform player)
     {
+        EnemyController enemy = Instantiate(enemyPrefab, spawnPoint.position, Quaternion.identity, enemyContainer);
 
+        Health enemyHealth = enemy.GetComponent<Health>();
+        livingenemies.Add(enemyHealth);
+
+        enemyHealth.OnDeath += () => HandleEnemyDeath(enemyHealth);
     }
 
     private void HandleEnemyDeath(Health enemyHealth)
     {
+        if (!livingenemies.Remove(enemyHealth))
+            return;
 
+        Debug.Log($"Enemies remaining: {livingenemies.Count}");
+
+        if (livingenemies.Count == 0)
+        {
+            room.ClearRoom();
+        }
     }
 }

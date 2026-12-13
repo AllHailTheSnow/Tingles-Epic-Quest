@@ -15,6 +15,8 @@ public class RoomController : MonoBehaviour
     [Header("Gameplay")]
     [SerializeField] private GameObject gameplayRoot;
 
+    public bool DoorsLocked { get; private set; }
+
     private RoomType roomType;
 
     public RoomType Type => roomType;
@@ -96,5 +98,28 @@ public class RoomController : MonoBehaviour
     {
         State = RoomState.Cleared;
         Debug.Log($"Room at {gridPosition} cleared. Room state set to Cleared.");
+    }
+
+    private void SetDoorLocked(GameObject door, bool locked)
+    {
+        if (door == null || !door.activeSelf)
+            return;
+
+        Doorway doorway = door.GetComponent<Doorway>();
+
+        if (doorway != null)
+        {
+            doorway.SetLocked(locked);
+        }
+    }
+
+    public void SetDoorsLocked(bool locked)
+    {
+        DoorsLocked = locked;
+
+        SetDoorLocked(northDoor, locked);
+        SetDoorLocked(southDoor, locked);
+        SetDoorLocked(eastDoor, locked);
+        SetDoorLocked(westDoor, locked);
     }
 }

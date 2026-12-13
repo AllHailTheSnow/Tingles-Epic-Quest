@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class Doorway : MonoBehaviour
 {
+    [SerializeField] private GameObject blocker;
+    private bool isLocked;
+
     private Vector2Int roomPosition;
     private Vector2Int direction;
 
@@ -16,6 +19,8 @@ public class Doorway : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (isLocked)
+            return;
 
         Rigidbody2D playerBody = other.attachedRigidbody;
 
@@ -33,5 +38,22 @@ public class Doorway : MonoBehaviour
         }
 
         transitionManager.TryTransition(player, roomPosition, direction);
+    }
+
+    public void SetLocked(bool locked)
+    {
+        isLocked = locked;
+
+        if (blocker != null)
+        {
+            blocker.SetActive(locked);
+        }
+
+        BoxCollider2D trigger = GetComponent<BoxCollider2D>();
+
+        if (trigger != null)
+        {
+            trigger.enabled = !locked;
+        }
     }
 }

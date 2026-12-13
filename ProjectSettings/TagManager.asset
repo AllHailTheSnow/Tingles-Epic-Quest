@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - Play
+  - Wall
   layers:
   - Default
   - TransparentFX

@@ -59,6 +59,9 @@ public class RoomTransitionManager : MonoBehaviour
             return false;
         }
 
+        if (roomManager.CurrentRoom.DoorsLocked)
+            return false;
+
         if (playerBody != null)
         {
             playerBody.position = destinationPosition;
@@ -70,7 +73,7 @@ public class RoomTransitionManager : MonoBehaviour
 
         roomManager.EnterRoom(destinationRoom);
 
-        //Moove the camera to the destination room if assigned
+        //Move the camera to the destination room if assigned
         if(dungeonCamera != null)
         {
             dungeonCamera.MoveToRoom(destinationCentre);
