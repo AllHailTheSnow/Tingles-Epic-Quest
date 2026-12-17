@@ -261,8 +261,43 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5748866114103801284, guid: 06661f633225c0d41a597c8412ed9799, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8352754752413048517}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7409593903106327654, guid: 06661f633225c0d41a597c8412ed9799, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6941685125474660526}
   m_SourcePrefab: {fileID: 100100000, guid: 06661f633225c0d41a597c8412ed9799, type: 3}
+--- !u!4 &425772727093373091 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4459774071230496630, guid: 06661f633225c0d41a597c8412ed9799, type: 3}
+  m_PrefabInstance: {fileID: 4038861254830577621}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &6834424143066059699 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7409593903106327654, guid: 06661f633225c0d41a597c8412ed9799, type: 3}
+  m_PrefabInstance: {fileID: 4038861254830577621}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6941685125474660526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6834424143066059699}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ac2ac286d20f534da7502ae72b1225e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomEncounter
+  enemyPrefab: {fileID: 6431664749625019203, guid: 519adc98b89cfcb44a0dec54af98c0f4, type: 3}
+  minEnemies: 2
+  maxEnemies: 4
+  spawnPoints:
+  - {fileID: 6115440497527812531}
+  - {fileID: 1287632072721814103}
+  - {fileID: 8049743185911756218}
+  - {fileID: 3479363839006547499}
+  - {fileID: 7063314206198199049}
+  enemyContainer: {fileID: 425772727093373091}
 --- !u!4 &8630297304004043281 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5748866114103801284, guid: 06661f633225c0d41a597c8412ed9799, type: 3}

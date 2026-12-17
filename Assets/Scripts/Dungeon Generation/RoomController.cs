@@ -82,31 +82,56 @@ public class RoomController : MonoBehaviour
         }
     }
 
-    public void EnterRoom()
+    public void EnterRoom(Transform player)
     {
-        if (State == RoomState.Cleared)
+        // If the room is already active or cleared, do nothing
+        if (State != RoomState.Unvisited)
+            return;
+
+        // Set the room state to Active
+        State = RoomState.Active;
+
+        // Get the RoomEncounter component
+        RoomEncounter encounter = GetComponent<RoomEncounter>();
+
+        // If there is no encounter, clear the room immediately
+        if (encounter == null)
         {
+            ClearRoom();
             return;
         }
 
-        State = RoomState.Active;
+        // Start the encounter
+        encounter.StartEncounter(player);
 
         Debug.Log($"Player entered room at {gridPosition}. Room state set to Active.");
     }
 
     public void ClearRoom()
     {
+        // If the room is already cleared, do nothing
+        if (State == RoomState.Cleared)
+            return;
+
+        // Set the room state to Cleared
         State = RoomState.Cleared;
+
+        // Unlock the doors when the room is cleared
+        SetDoorsLocked(false);
+
         Debug.Log($"Room at {gridPosition} cleared. Room state set to Cleared.");
     }
 
     private void SetDoorLocked(GameObject door, bool locked)
     {
+        // If the door is null or inactive, do nothing
         if (door == null || !door.activeSelf)
             return;
 
+        // Get the Doorway component and set its locked state
         Doorway doorway = door.GetComponent<Doorway>();
 
+        // If the Doorway component is not null, set its locked state
         if (doorway != null)
         {
             doorway.SetLocked(locked);
@@ -115,8 +140,10 @@ public class RoomController : MonoBehaviour
 
     public void SetDoorsLocked(bool locked)
     {
+        // Set the DoorsLocked property
         DoorsLocked = locked;
 
+        // Set the locked state for each door
         SetDoorLocked(northDoor, locked);
         SetDoorLocked(southDoor, locked);
         SetDoorLocked(eastDoor, locked);

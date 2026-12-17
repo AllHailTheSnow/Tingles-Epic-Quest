@@ -64,6 +64,7 @@ public class RoomEncounter : MonoBehaviour
     {
         EnemyController enemy = Instantiate(enemyPrefab, spawnPoint.position, Quaternion.identity, enemyContainer);
 
+        enemy.Initialise(player);
         Health enemyHealth = enemy.GetComponent<Health>();
         livingenemies.Add(enemyHealth);
 

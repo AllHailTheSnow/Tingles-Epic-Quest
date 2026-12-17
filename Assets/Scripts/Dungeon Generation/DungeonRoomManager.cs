@@ -7,6 +7,8 @@ public class DungeonRoomManager : MonoBehaviour
 
     public RoomController CurrentRoom { get; private set; }
 
+    [SerializeField] private Transform player;
+
     public void RegisterRoom(RoomController room)
     {
         if (room == null)
@@ -33,7 +35,7 @@ public class DungeonRoomManager : MonoBehaviour
 
         CurrentRoom = nextRoom;
         CurrentRoom.SetRoomActive(true);
-        CurrentRoom.EnterRoom();
+        CurrentRoom.EnterRoom(player);
 
         Debug.Log($"Entered Room: {roomPosition}");
     }

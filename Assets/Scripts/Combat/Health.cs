@@ -9,7 +9,7 @@ public class Health : MonoBehaviour
     [SerializeField] private DamageTeam damageTeam;
     // Public properties for maximum health, current health, death status, and damage team
     public int MaxHealth => maxHealth;
-    public int currentHealth { get; private set; }
+    public int CurrentHealth { get; private set; }
     public bool isDead { get; private set; }
     public DamageTeam Team => damageTeam;
 
@@ -20,7 +20,7 @@ public class Health : MonoBehaviour
     private void Awake()
     {
         // Initialize current health to maximum health
-        currentHealth = maxHealth;
+        CurrentHealth = maxHealth;
     }
 
     public void TakeDamage(int damage)
@@ -30,12 +30,28 @@ public class Health : MonoBehaviour
             return;
 
         // Reduce current health by the damage amount, ensuring it does not go below zero
-        currentHealth = Mathf.Max(0, currentHealth - damage);
+        CurrentHealth = Mathf.Max(0, CurrentHealth - damage);
 
         // Check if the entity is dead after taking damage
-        isDead = currentHealth == 0;
+        isDead = CurrentHealth == 0;
 
         // Invoke the OnHealthChanged event to notify listeners of the health change
-        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+        OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
+
+        if (isDead)
+        {
+            OnDeath?.Invoke();
+        }
+
+        Debug.Log($"{gameObject.name} took {damage} damage. Current health: {CurrentHealth}/{MaxHealth}");
+    }
+
+    public void Heal(int amount)
+    {
+        if (isDead || amount <= 0)
+            return;
+
+        CurrentHealth = Mathf.Min(CurrentHealth + amount, MaxHealth);
+        OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
     }
 }

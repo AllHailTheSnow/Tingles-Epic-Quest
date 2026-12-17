@@ -45,6 +45,15 @@ public class PlayerCombat : MonoBehaviour
     {
         movement = playerControls.Movement.Shoot.ReadValue<Vector2>();
 
+        if (Input.GetKey(KeyCode.RightArrow))
+        {
+            return Vector2.right;
+        }
+        if (Input.GetKey(KeyCode.LeftArrow))
+        {
+            return Vector2.left;
+        }
+
         return movement;
     }
 
